@@ -1,0 +1,43 @@
+[project]
+name = "agentic-coding"
+version = "0.1.0"
+description = "CLI tool that invokes an agent on LangChain with OpenRouter"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "tyro>=0.14.0",
+    "langchain-openrouter>=0.2.0",
+    "langchain-core>=0.3.0",
+    "langgraph>=0.2.0",
+    "build>=1.0.0",
+    "ty>=0.0.29",
+]
+
+[project.scripts]
+agentic-coding = "agentic_coding:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]
+
+[tool.tyro]
+theme = "default"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "ruff>=0.15.9",
+]
